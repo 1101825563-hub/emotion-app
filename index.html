@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>情绪分析器</title>
+
+    <style>
+        body {
+            background-color: #f5f5dc; /* 米色背景 */
+            text-align: center;
+            font-family: Arial;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        textarea {
+            width: 250px;
+            height: 80px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>欢迎来到我的情绪分析网站 🎉</h1>
+
+<h2>你今天的心情是？</h2>
+
+<button onclick="setMood('开心')">😊 开心</button>
+<button onclick="setMood('一般')">😐 一般</button>
+<button onclick="setMood('难过')">😢 难过</button>
+
+<br><br>
+
+<textarea id="text" placeholder="写一句你今天的状态..."></textarea>
+
+<br><br>
+
+<button onclick="analyze()">分析我的状态</button>
+
+<p id="result"></p>
+
+<script>
+let mood = "";
+
+function setMood(m) {
+    mood = m;
+}
+
+function analyze() {
+    let text = document.getElementById("text").value;
+
+    let result = "";
+
+    if (mood === "开心") {
+        result = "你现在状态很好！继续保持这种感觉 🌞";
+    } else if (mood === "一般") {
+        result = "今天比较平稳，可以尝试做点让自己开心的事情 😊";
+    } else if (mood === "难过") {
+        result = "你可能有点累了，记得好好休息 💙";
+    } else {
+        result = "请先选择心情！";
+    }
+
+    result += "\n\n一句话鼓励：你已经做得很好了 ✨";
+
+    document.getElementById("result").innerText = result;
+}
+</script>
+
+</body>
+</html>
